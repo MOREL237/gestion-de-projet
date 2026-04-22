@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "Gestion des Projets API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Inscription",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/inscription",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Morel Admin\",\n  \"email\": \"morel@test.com\",\n  \"mot_de_passe\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Connexion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token sauvegardé !');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/connexion",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"mot_de_passe\": \"admin123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Profil",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/profil",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Modifier Profil",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/auth/profil",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Admin Modifié\",\n  \"email\": \"admin@test.com\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projets",
+      "item": [
+        {
+          "name": "Lister Projets",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/projets",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Detail Projet",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/projets/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Créer Projet",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/projets",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Nouveau Projet\",\n  \"description\": \"Description du projet\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier Projet",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/projets/1",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Projet Modifié\",\n  \"description\": \"Nouvelle description\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer Projet",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/projets/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Ajouter Membre",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/projets/1/membres",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"utilisateur_id\": 2\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tâches",
+      "item": [
+        {
+          "name": "Lister Tâches",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/projets/1/taches",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Filtrer par Statut",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/projets/1/taches?statut=en_cours",
+              "query": [{ "key": "statut", "value": "en_cours" }]
+            },
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Créer Tâche",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/projets/1/taches",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Nouvelle Tâche\",\n  \"description\": \"Description\",\n  \"assigne_a\": 2,\n  \"echeance\": \"2026-05-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier Tâche",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/projets/1/taches/1",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Tâche Modifiée\",\n  \"description\": \"Nouvelle description\",\n  \"assigne_a\": 2,\n  \"statut\": \"en_cours\",\n  \"echeance\": \"2026-05-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Changer Statut",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/projets/1/taches/1/statut",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statut\": \"termine\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer Tâche",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/projets/1/taches/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}

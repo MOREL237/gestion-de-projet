@@ -1,0 +1,13 @@
+{
+  "name": "database",
+  "version": "1.0.0",
+  "scripts": {
+    "seed": "node seed.js",
+    "schema": "node -e \"require('child_process').execSync('psql -U postgres -d gestion_projets -f schema.sql', {stdio: 'inherit'})\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "pg": "^8.20.0"
+  }
+}
