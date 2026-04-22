@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "tasks": "Tasks",
+    "team": "Team",
+    "settings": "Settings",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "profile": "Profile",
+    "help": "Help"
+  },
+  "projet": {
+    "search_task": "Search task...",
+    "project": "Project",
+    "select_project": "Select a project",
+    "view": "View",
+    "back": "Back to projects",
+    "not_found": "Project not found",
+    "tasks_error": "Error loading tasks",
+    "update_success": "Project updated!",
+    "update_error": "Error updating project",
+    "task_created": "Task created!",
+    "task_error": "Error creating task",
+    "status_updated": "Status updated!",
+    "status_error": "Error updating status",
+    "delete_confirm": "Delete this task?",
+    "task_deleted": "Task deleted!",
+    "delete_error": "Error deleting task",
+    "total_tasks": "Total tasks",
+    "todo": "To do",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "tasks_list": "Tasks list",
+    "new_task": "New Task",
+    "all_status": "All statuses",
+    "no_tasks": "No tasks",
+    "create_first_task": "Create your first task!",
+    "edit": "Edit",
+    "no_description": "No description",
+    "created_by": "Created by"
+  },
+  "task": {
+    "new": "New Task",
+    "title": "Title",
+    "description": "Description",
+    "assign_to": "Assign to (user ID)",
+    "due_date": "Due date",
+    "create": "Create task",
+    "placeholder_title": "Ex: Implement authentication",
+    "placeholder_description": "Detailed task description...",
+    "placeholder_user_id": "User ID"
+  },
+  "status": {
+    "todo": "To do",
+    "in_progress": "In progress",
+    "completed": "Completed"
+  },
+  "common": {
+    "loading": "Loading...",
+    "delete": "Delete",
+    "update": "Update",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Toggle theme"
+  },
+  "language": {
+    "en": "English",
+    "fr": "French"
+  },
+  "projets": {
+    "title": "My Projects",
+    "subtitle": "Manage all your projects in one place",
+    "new_project": "New Project",
+    "search_placeholder": "Search projects by title or description...",
+    "total_projects": "Total projects",
+    "filtered": "Filtered projects",
+    "your_role": "Your role",
+    "member": "Member",
+    "no_projects": "No projects",
+    "no_results": "No results found",
+    "create_first": "Create your first project!",
+    "try_different_search": "Try a different search",
+    "view_details": "View details",
+    "no_description": "No description",
+    "project_title": "Project title",
+    "title_placeholder": "Ex: Mobile App 2024",
+    "description_placeholder": "Detailed project description...",
+    "create": "Create project",
+    "load_error": "Error loading projects",
+    "create_success": "Project created successfully!",
+    "create_error": "Error creating project",
+    "delete_confirm": "Delete this project? This action is irreversible.",
+    "delete_success": "Project deleted successfully!",
+    "delete_error": "Error deleting project"
+  }
+
+}

@@ -1,0 +1,105 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "projects": "Projets",
+    "tasks": "Tâches",
+    "team": "Équipe",
+    "settings": "Paramètres",
+    "logout": "Déconnexion",
+    "login": "Connexion",
+    "register": "Inscription",
+    "profile": "Profil",
+    "help": "Aide"
+  },
+  "projet": {
+    "search_task": "Rechercher une tâche...",
+    "project": "Projet",
+    "select_project": "Sélectionner un projet",
+    "view": "Voir",
+    "back": "Retour aux projets",
+    "not_found": "Projet introuvable",
+    "tasks_error": "Erreur lors du chargement des tâches",
+    "update_success": "Projet mis à jour !",
+    "update_error": "Erreur lors de la modification",
+    "task_created": "Tâche créée !",
+    "task_error": "Erreur lors de la création",
+    "status_updated": "Statut mis à jour !",
+    "status_error": "Erreur lors du changement de statut",
+    "delete_confirm": "Supprimer cette tâche ?",
+    "task_deleted": "Tâche supprimée !",
+    "delete_error": "Erreur lors de la suppression",
+    "total_tasks": "Total tâches",
+    "todo": "À faire",
+    "in_progress": "En cours",
+    "completed": "Terminé",
+    "tasks_list": "Liste des tâches",
+    "new_task": "Nouvelle Tâche",
+    "all_status": "Tous les statuts",
+    "no_tasks": "Aucune tâche",
+    "create_first_task": "Créez votre première tâche !",
+    "edit": "Modifier",
+    "no_description": "Aucune description",
+    "created_by": "Créé par"
+  },
+  "task": {
+    "new": "Nouvelle Tâche",
+    "title": "Titre",
+    "description": "Description",
+    "assign_to": "Assigner à (ID utilisateur)",
+    "due_date": "Date d'échéance",
+    "create": "Créer la tâche",
+    "placeholder_title": "Ex: Implémenter l'authentification",
+    "placeholder_description": "Description détaillée de la tâche...",
+    "placeholder_user_id": "ID de l'utilisateur"
+  },
+  "status": {
+    "todo": "À faire",
+    "in_progress": "En cours",
+    "completed": "Terminé"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "delete": "Supprimer",
+    "update": "Mettre à jour",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "toggle": "Changer de thème"
+  },
+  "language": {
+    "en": "Anglais",
+    "fr": "Français"
+  },
+  "projets": {
+    "title": "Mes Projets",
+    "subtitle": "Gérez tous vos projets depuis un seul endroit",
+    "new_project": "Nouveau Projet",
+    "search_placeholder": "Rechercher un projet par titre ou description...",
+    "total_projects": "Total projets",
+    "filtered": "Projets filtrés",
+    "your_role": "Votre rôle",
+    "member": "Membre",
+    "no_projects": "Aucun projet",
+    "no_results": "Aucun résultat trouvé",
+    "create_first": "Créez votre premier projet !",
+    "try_different_search": "Essayez une recherche différente",
+    "view_details": "Voir détails",
+    "no_description": "Aucune description",
+    "project_title": "Titre du projet",
+    "title_placeholder": "Ex: Application Mobile 2024",
+    "description_placeholder": "Description détaillée du projet...",
+    "create": "Créer le projet",
+    "load_error": "Erreur lors du chargement des projets",
+    "create_success": "Projet créé avec succès !",
+    "create_error": "Erreur lors de la création du projet",
+    "delete_confirm": "Supprimer ce projet ? Cette action est irréversible.",
+    "delete_success": "Projet supprimé avec succès !",
+    "delete_error": "Erreur lors de la suppression du projet"
+  }
+  
+
+}
