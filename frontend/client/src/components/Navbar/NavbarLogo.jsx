@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-
+import Logo from "../../assets/logo.png";
 export default function NavbarLogo() {
   const { user } = useAuth();
   
   return (
     <Link to={user ? "/projets" : "/"} className="flex items-center space-x-3 group shrink-0">
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-2 rounded-xl transform transition-transform group-hover:scale-105 flex items-center justify-center">
+      <div className="flex items-center justify-center p-2 transition-transform transform bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl group-hover:scale-105">
         <img 
-          src="/src/assets/téléchargement.png" 
+          src={Logo}
           alt="TM Project" 
-          className="h-8 w-auto object-contain"
+          className="object-contain w-auto h-8"
         />
       </div>
-      <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent hidden sm:inline">
+      <span className="hidden text-xl font-bold text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text sm:inline">
         TaskFlow
       </span>
     </Link>

@@ -37,48 +37,17 @@ export default function Projets() {
   const [search, setSearch] = useState('');
 
   const fetchProjets = async () => {
+    setLoading(true);
     try {
-      const { data } = await api.get('/projets');
+      const { data: allProjets } = await api.get('/projets');
       
-      // Si l'utilisateur est membre, filtrer les projets où il participe
-      if (!isAdmin) {
-        try {
-          // Récupérer toutes les tâches pour connaître les projets où l'utilisateur est assigné
-          const tachesRes = await api.get('/taches');
-          const toutesTaches = tachesRes.data;
-          
-          // Récupérer les IDs des projets où l'utilisateur a des tâches
-          const projetIds = new Set();
-          
-          // Ajouter les projets créés par l'utilisateur
-          data.forEach(projet => {
-            if (projet.createur_id === user?.id) {
-              projetIds.add(projet.id);
-            }
-          });
-          
-          // Ajouter les projets où l'utilisateur a des tâches assignées
-          toutesTaches.forEach(tache => {
-            if (tache.assigne_a == user?.id) {
-              // Récupérer l'ID du projet depuis la tâche
-              if (tache.projet_id) {
-                projetIds.add(tache.projet_id);
-              }
-            }
-          });
-          
-          // Filtrer les projets
-          const projetsFiltres = data.filter(projet => projetIds.has(projet.id));
-          setProjets(projetsFiltres);
-        } catch (error) {
-          console.error('Erreur lors du filtrage des projets:', error);
-          // En cas d'erreur, afficher au moins les projets créés par l'utilisateur
-          const mesProjets = data.filter(p => p.createur_id === user?.id);
-          setProjets(mesProjets);
-        }
-      } else {
+      if (isAdmin) {
         // Admin voit tous les projets
-        setProjets(data);
+        setProjets(allProjets);
+      } else {
+        // Membre : ne voit que ses propres projets (ceux qu'il a créés)
+        const mesProjets = allProjets.filter(p => p.createur_id === user?.id);
+        setProjets(mesProjets);
       }
     } catch (err) {
       console.error('Erreur chargement projets:', err);
@@ -147,9 +116,9 @@ export default function Projets() {
         ? 'bg-gradient-to-br from-gray-900 to-gray-800' 
         : 'bg-gradient-to-br from-gray-50 to-gray-100'
     } py-4 sm:py-6 md:py-8 px-3 sm:px-4 md:px-6 lg:px-8`}>
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="flex flex-col items-start justify-between gap-4 mb-8 sm:flex-row sm:items-center">
           <div>
             <h1 className={`text-2xl sm:text-3xl font-bold ${
               darkMode ? 'text-white' : 'text-gray-800'
@@ -159,7 +128,7 @@ export default function Projets() {
             <p className={`text-xs sm:text-sm mt-1 ${
               darkMode ? 'text-gray-400' : 'text-gray-500'
             }`}>
-              {!isAdmin ? 'Projets auxquels vous participez' : t('projets.subtitle')}
+              {!isAdmin ? 'Vos projets' : t('projets.subtitle')}
             </p>
           </div>
           <button
@@ -193,7 +162,7 @@ export default function Projets() {
         </div>
 
         {/* Statistiques rapides */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-3">
           <div className={`rounded-xl p-4 transition-all ${
             darkMode ? 'bg-gray-800/50' : 'bg-white'
           } shadow-md`}>
@@ -253,7 +222,7 @@ export default function Projets() {
               {search ? t('projets.no_results') : 'Aucun projet trouvé'}
             </p>
             <p className={`text-sm mt-2 ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-              {search ? t('projets.try_different_search') : 'Vous ne participez à aucun projet pour le moment'}
+              {search ? t('projets.try_different_search') : 'Vous n\'avez pas encore de projet'}
             </p>
             {!search && (
               <button
@@ -266,7 +235,7 @@ export default function Projets() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projetsFiltres.map(projet => (
               <div
                 key={projet.id}
@@ -283,7 +252,7 @@ export default function Projets() {
                 }`} />
                 
                 <div className="p-6">
-                  <div className="flex justify-between items-start mb-3">
+                  <div className="flex items-start justify-between mb-3">
                     <h2 className={`text-xl font-bold truncate flex-1 ${
                       darkMode ? 'text-white' : 'text-gray-800'
                     }`}>
@@ -307,7 +276,7 @@ export default function Projets() {
                   }`}>
                     <span className="flex items-center gap-1">
                       <User className="w-3 h-3" />
-                      {projet.createur}
+                      {projet.createur || `Utilisateur ${projet.createur_id}`}
                     </span>
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
@@ -321,13 +290,13 @@ export default function Projets() {
                       className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2.5 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all text-sm font-medium flex items-center justify-center gap-2"
                     >
                       <Eye className="w-4 h-4" />
-                      {t('projets.view_details')}
+                      Voir détails
                     </button>
                     {(isAdmin || projet.createur_id === user?.id) && (
                       <button
                         onClick={() => openDeleteModal(projet)}
                         className="px-4 py-2.5 rounded-xl text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all flex items-center gap-1"
-                        title={t('common.delete')}
+                        title="Supprimer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -340,24 +309,24 @@ export default function Projets() {
         )}
       </div>
 
-      {/* Modals (inchangées) */}
+      {/* Modal Créer Projet */}
       {showModal && (
         <div 
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
           onClick={(e) => handleBackdropClick(e, () => setShowModal(false))}
         >
           <div className={`rounded-2xl shadow-2xl w-full max-w-md transform transition-all ${
             darkMode ? 'bg-gray-800' : 'bg-white'
           }`}>
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 rounded-t-2xl">
-              <div className="flex justify-between items-center">
-                <h2 className="text-white text-xl font-bold flex items-center gap-2">
+            <div className="px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-t-2xl">
+              <div className="flex items-center justify-between">
+                <h2 className="flex items-center gap-2 text-xl font-bold text-white">
                   <FolderKanban className="w-6 h-6" />
-                  {t('projets.new_project')}
+                  Nouveau Projet
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
-                  className="text-white/80 hover:text-white transition-colors"
+                  className="transition-colors text-white/80 hover:text-white"
                 >
                   <XCircle className="w-6 h-6" />
                 </button>
@@ -369,7 +338,7 @@ export default function Projets() {
                 <label className={`block text-sm font-semibold mb-2 ${
                   darkMode ? 'text-gray-300' : 'text-gray-700'
                 }`}>
-                  {t('projets.project_title')} *
+                  Titre *
                 </label>
                 <div className="relative">
                   <FileText className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 ${
@@ -384,7 +353,7 @@ export default function Projets() {
                         ? 'bg-gray-700 border-gray-600 text-white focus:border-blue-500' 
                         : 'bg-white border-gray-200 text-gray-900 focus:border-blue-500'
                     }`}
-                    placeholder={t('projets.title_placeholder')}
+                    placeholder="Nom du projet"
                     required
                   />
                 </div>
@@ -394,7 +363,7 @@ export default function Projets() {
                 <label className={`block text-sm font-semibold mb-2 ${
                   darkMode ? 'text-gray-300' : 'text-gray-700'
                 }`}>
-                  {t('projets.description')}
+                  Description
                 </label>
                 <textarea
                   value={form.description}
@@ -405,7 +374,7 @@ export default function Projets() {
                       : 'bg-white border-gray-200 text-gray-900 focus:border-blue-500'
                   }`}
                   rows={4}
-                  placeholder={t('projets.description_placeholder')}
+                  placeholder="Description du projet"
                 />
               </div>
               
@@ -420,14 +389,14 @@ export default function Projets() {
                   }`}
                 >
                   <X className="w-5 h-5" />
-                  {t('common.cancel')}
+                  Annuler
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 font-semibold transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                  className="flex items-center justify-center flex-1 gap-2 px-4 py-3 font-semibold text-white transition-all shadow-lg bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
                 >
                   <Save className="w-5 h-5" />
-                  {t('projets.create')}
+                  Créer
                 </button>
               </div>
             </form>
@@ -438,14 +407,14 @@ export default function Projets() {
       {/* Modal de confirmation suppression */}
       {showDeleteModal && projetToDelete && (
         <div 
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
           onClick={(e) => handleBackdropClick(e, () => setShowDeleteModal(false))}
         >
           <div className={`rounded-2xl shadow-2xl w-full max-w-md ${
             darkMode ? 'bg-gray-800' : 'bg-white'
           }`}>
             <div className={`px-6 py-4 border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'} flex items-center gap-3`}>
-              <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+              <div className="flex items-center justify-center w-10 h-10 bg-red-100 rounded-full dark:bg-red-900/30">
                 <Trash2 className="w-5 h-5 text-red-600 dark:text-red-400" />
               </div>
               <h2 className={`text-xl font-bold ${darkMode ? 'text-white' : 'text-gray-800'}`}>
@@ -475,7 +444,7 @@ export default function Projets() {
                 </button>
                 <button
                   onClick={handleSupprimer}
-                  className="flex-1 bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 font-medium flex items-center justify-center gap-2"
+                  className="flex items-center justify-center flex-1 gap-2 py-2 font-medium text-white bg-red-600 rounded-lg hover:bg-red-700"
                 >
                   <Trash2 className="w-4 h-4" />
                   Supprimer
